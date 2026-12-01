@@ -102,7 +102,9 @@ button:disabled{opacity:.45;cursor:default}
 .slot .drop img{display:none;max-width:100%;max-height:170px;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .slot.has .drop img{display:block}.slot.has .drop span{font-size:.8rem;opacity:.85}
 .sx{position:absolute;top:6px;inset-inline-start:6px;width:28px;height:28px;min-width:0;padding:0;border-radius:50%;line-height:1;font-size:.9rem;background:var(--card);color:var(--ink);border:1px solid var(--line)}
-#gear{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:60;width:46px;height:46px;min-width:0;padding:0;border-radius:12px;font-size:1.5rem;line-height:1;background:var(--card);color:var(--ink);border:2px solid var(--acc,#4f9dff);box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:1;display:flex;align-items:center;justify-content:center}
+#gear,#pjb{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:60;width:42px;height:42px;min-width:0;padding:0;border-radius:12px;font-size:1.35rem;line-height:1;background:var(--card);color:var(--ink);border:2px solid var(--acc,#4f9dff);box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:1;display:flex;align-items:center;justify-content:center}
+#pjb{left:58px}
+#pjv{position:fixed;inset:0;z-index:57;background:var(--bg);overflow:auto;padding:12px 14px 30px}
 #set.ovl{position:fixed;inset:0;z-index:55;overflow:auto;border-radius:0;max-width:none;margin:0;padding:56px 16px 28px;background:var(--bg)}
 #msg{color:var(--mark);margin-top:10px}
 .spin{display:inline-block;width:16px;height:16px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:rot 1s linear infinite;vertical-align:middle;margin-inline-end:8px}
@@ -113,9 +115,11 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
 <body>
 <div id="bkv" class="hide"><div class="bkbar"><button type="button" class="ghost" id="bkc">✕ إغلاق</button><b id="bkt"></b></div><div id="bkh" class="sub"></div><div id="bkg"></div><div class="bkfoot"><span id="bksel">اضغط صفحة لاختيارها (حتى صفحتين)</span><button type="button" id="bkgo" disabled>متابعة ←</button></div></div>
 <div id="bkp" class="hide"><div class="pvbar"><button type="button" class="ghost" id="pvx">✕ إغلاق</button><b id="pvt"></b><button type="button" class="ghost" id="pvm" aria-label="تصغير">﹣</button><button type="button" class="ghost" id="pvz" aria-label="تكبير">＋</button></div><div id="pvs"><canvas id="pvc"></canvas></div><div class="pvfoot"><button type="button" class="ghost" id="pvn">‹ السابقة</button><button type="button" id="pvsel">✓ اختيار هذه الصفحة</button><button type="button" class="ghost" id="pvp">التالية ›</button></div></div>
+<div id="pjv" class="hide"><div class="bkbar"><button type="button" class="ghost" id="pjx">✕ إغلاق</button><b>📁 المشاريع المنجزة</b></div><div id="pjl"></div></div>
+<button id="pjb" type="button" aria-label="المشاريع المنجزة" title="المشاريع المنجزة">📁</button>
 <button id="gear" type="button" aria-label="الإعدادات" title="الإعدادات">⚙️</button>
 <main>
-<h1>📚 شارح الدروس التفاعلي <span id="appver" dir="ltr">v4.6</span></h1>
+<h1>📚 شارح الدروس التفاعلي <span id="appver" dir="ltr">v4.7</span></h1>
 <p class="sub">ارفع صورة أو صورتين من كتاب الابتدائي وسيشرح لك التطبيق الدرس خطوة بخطوة.</p>
 
 <section id="up" class="card">
@@ -130,7 +134,7 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
     <div style="grid-column:1/-1"><label for="sub">المادة</label><input id="sub" list="subs" placeholder="مثال: رياضيات"><datalist id="subs"><option value="رياضيات"><option value="اللغة العربية"><option value="التربية الإسلامية"><option value="التربية العلمية والتكنولوجية"><option value="التربية المدنية"><option value="التاريخ"><option value="الجغرافيا"><option value="اللغة الفرنسية"><option value="اللغة الإنجليزية"></datalist></div>
     <input id="lno" type="hidden">
     <input id="lpg" type="hidden">
-    <div class="w"><label for="ttlopt">خيارات العنوان</label><select id="ttlopt"><option value="0">1- درس جديد</option><option value="1">2- مازلنا في درس</option><option value="2">3- محور جديد</option><option value="3">4- مازلنا في محور</option></select></div>
+    <div class="w"><label for="ttlopt">مقدمات الدرس</label><select id="ttlopt"><option value="0">1- «درسنا لنهار اليوم هو…»</option><option value="1">2- «مازلنا في درس…»</option><option value="2">3- «محور جديد هو…»</option><option value="3">4- «مازلنا في محور…»</option><option value="4">5- ترحيب: «مرحبًا بكم أعزائي التلاميذ…»</option><option value="5">6- «اليوم سنتعلم معًا…»</option><option value="6">7- «هيا بنا نبدأ درسنا…»</option><option value="7">8- «نواصل معًا درسنا…»</option><option value="8">9- «كيف حالكم أبطالي الصغار؟…»</option><option value="9">10- بلا مقدمة (ابدأ الشرح مباشرة)</option><option value="10">11- ✏️ مقدمة مخصصة…</option></select><input id="ttlcus" class="hide" dir="rtl" placeholder="اكتب عبارة المقدمة، مثل: هيا بنا نبدأ درسنا" style="margin-top:6px"></div>
     <div class="w" style="color:var(--mute);font-size:.85rem">عنوان الدرس يُستخرج تلقائيًا من الصورة، ويظهر مع هذه المعلومات في مقدمة الفيديو.</div>
   </div>
   <div class="row"><button id="go" disabled>✨ إنشاء الشرح</button><button id="go1" class="hide">✨ بدء إنشاء الدرس الأول</button><button id="go2" class="hide" disabled>✨ بدء إنشاء الدرس الثاني</button><span id="st"></span></div>
@@ -150,6 +154,7 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
   <h3>🧠 النماذج</h3>
   <select id="tm" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" dir="ltr"></select><div id="tmdef" class="sub" style="margin:-2px 0 10px"></div><div class="sub" style="margin:2px 0 4px">النموذج الاحتياطي (يُجرَّب تلقائيًا عند ازدحام النموذج الأساسي)</div><select id="tmb" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" dir="ltr"></select><div class="sub" style="margin:2px 0 4px">نموذج تجهيز نص النطق (إعادة كتابة النص للصوت، مهمة بسيطة تكفيها نماذج خفيفة)</div><select id="tmp" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" dir="ltr"></select>
   <input id="tmt" placeholder="نموذج الصوت (اختياري، يتجاوز القائمة)" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" dir="ltr" autocomplete="off">
+  <h3>🗣 صاحب الصوت</h3><select id="gv" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" title="صاحب الصوت"><optgroup label="♀ أصوات نسائية"><option value="Kore">♀ Kore — حازمة واضحة</option><option value="Leda">♀ Leda — شابّة نشطة</option><option value="Sulafat">♀ Sulafat — دافئة</option><option value="Aoede">♀ Aoede — منعشة خفيفة</option><option value="Zephyr">♀ Zephyr — مشرقة</option><option value="Callirrhoe">♀ Callirrhoe — مريحة</option><option value="Autonoe">♀ Autonoe — مشرقة</option><option value="Despina">♀ Despina — سلسة</option><option value="Erinome">♀ Erinome — واضحة</option><option value="Laomedeia">♀ Laomedeia — نشطة</option><option value="Achernar">♀ Achernar — ناعمة</option><option value="Gacrux">♀ Gacrux — ناضجة</option><option value="Pulcherrima">♀ Pulcherrima — مباشرة</option><option value="Vindemiatrix">♀ Vindemiatrix — لطيفة</option></optgroup><optgroup label="♂ أصوات رجالية"><option value="Puck">♂ Puck — نشط ومرح</option><option value="Charon">♂ Charon — إخباري هادئ</option><option value="Fenrir">♂ Fenrir — متحمس</option><option value="Orus">♂ Orus — حازم</option><option value="Achird">♂ Achird — ودود</option><option value="Sadaltager">♂ Sadaltager — خبير</option><option value="Rasalgethi">♂ Rasalgethi — إخباري</option><option value="Algieba">♂ Algieba — سلس</option><option value="Umbriel">♂ Umbriel — مريح</option><option value="Iapetus">♂ Iapetus — واضح</option><option value="Schedar">♂ Schedar — متزن</option><option value="Alnilam">♂ Alnilam — حازم</option><option value="Sadachbia">♂ Sadachbia — حيوي</option><option value="Zubenelgenubi">♂ Zubenelgenubi — عفوي</option><option value="Enceladus">♂ Enceladus — هامس</option><option value="Algenib">♂ Algenib — خشن</option></optgroup></select><div id="gvd" class="sub" style="margin:-2px 0 8px"></div><div class="row"><button type="button" class="ghost" id="gvp">🔊 استماع لعيّنة</button><span id="gvs" class="sub"></span></div><div class="sub" style="margin:4px 0 10px">♀ نسائي، ♂ رجالي، والوصف تقريبي من توثيق Google ويُفضَّل أن تسمع العيّنة قبل الاعتماد.</div>
   <h3>📏 طول الشرح</h3>
   <div class="row"><select id="len" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="s">شرح مختصر</option><option value="m" selected>شرح متوسط</option><option value="l">شرح مفصّل</option></select></div>
   <div class="row" id="instrow" style="margin-top:16px"><button class="ghost hide" id="inst" type="button">📲 تثبيت التطبيق على الهاتف</button><span class="sub" id="insth"></span></div>
@@ -173,7 +178,7 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
     <select id="res" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="1920">1080p</option><option value="1280">720p</option></select>
     
     <button class="ghost" id="fs">⛶ ملء الشاشة</button>
-    <input id="dia" type="hidden" value="dz"><span class="chk">🗣 الدارجة الجزائرية</span><select id="mdl" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="gemini-3.1-flash-tts-preview">Gemini 3.1 TTS — الافتراضي (مجرَّب)</option><option value="gemini-3.8-flash-tts">Gemini 3.8 TTS — جديد</option><option value="gemini-2.5-flash-preview-tts">Gemini 2.5 TTS</option></select><select id="gv" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)" title="صوت جوجل"><option value="Kore">Kore</option><option value="Puck">Puck</option><option value="Charon">Charon</option><option value="Aoede">Aoede</option><option value="Zephyr">Zephyr</option><option value="Fenrir">Fenrir</option><option value="Leda">Leda</option><option value="Orus">Orus</option><option value="Sulafat">Sulafat</option><option value="Gacrux">Gacrux</option></select><select id="tsh" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="light">تشكيل خفيف</option><option value="none">بلا تشكيل</option><option value="full">تشكيل كامل</option></select><button id="ga">🎙 إنشاء الصوت</button>
+    <input id="dia" type="hidden" value="dz"><span class="chk">🗣 الدارجة الجزائرية</span><select id="mdl" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="gemini-3.1-flash-tts-preview">Gemini 3.1 TTS — الافتراضي (مجرَّب)</option><option value="gemini-3.8-flash-tts">Gemini 3.8 TTS — جديد</option><option value="gemini-2.5-flash-preview-tts">Gemini 2.5 TTS</option></select><select id="tsh" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="light">تشكيل خفيف</option><option value="none">بلا تشكيل</option><option value="full">تشكيل كامل</option></select><button id="ga">🎙 إنشاء الصوت</button>
     <button class="ghost" id="da" disabled>⬇ تحميل الصوت WAV</button>
     <button class="ghost" id="pb">📝 العنوان والوصف</button><button class="ghost" id="cv">🖼 تحميل الغلاف</button><button class="ghost" id="dv">🎬 تحميل الفيديو مع الصوت</button><button class="ghost hide" id="cx">✖ إلغاء التسجيل</button>
     <span id="vst" style="color:var(--mute)"></span>
@@ -225,6 +230,14 @@ function analyze(c){
       if(on&&!on0){on0=true;sx=x}if(!on&&on0){on0=false;ticks.push((sx+x)/2/W)}}
     if(ticks.length>=2)out.push({y:((a.first+a.last)/2+.5)/H,ticks})});
   return{blanks,axes:out}}
+const VOICES=[["Kore","f","حازمة واضحة"],["Leda","f","شابّة نشطة"],["Sulafat","f","دافئة"],["Aoede","f","منعشة خفيفة"],["Zephyr","f","مشرقة"],["Callirrhoe","f","مريحة"],["Autonoe","f","مشرقة"],["Despina","f","سلسة"],["Erinome","f","واضحة"],["Laomedeia","f","نشطة"],["Achernar","f","ناعمة"],["Gacrux","f","ناضجة"],["Pulcherrima","f","مباشرة"],["Vindemiatrix","f","لطيفة"],["Puck","m","نشط ومرح"],["Charon","m","إخباري هادئ"],["Fenrir","m","متحمس"],["Orus","m","حازم"],["Achird","m","ودود"],["Sadaltager","m","خبير"],["Rasalgethi","m","إخباري"],["Algieba","m","سلس"],["Umbriel","m","مريح"],["Iapetus","m","واضح"],["Schedar","m","متزن"],["Alnilam","m","حازم"],["Sadachbia","m","حيوي"],["Zubenelgenubi","m","عفوي"],["Enceladus","m","هامس"],["Algenib","m","خشن"]];
+function gvInfo(){const v=VOICES.find(x=>x[0]===$("gv").value);$("gvd").textContent=v?(v[1]==="f"?"♀ صوت نسائي":"♂ صوت رجالي")+" • "+v[2]:""}
+async function previewVoice(){const b=$("gvp"),st=$("gvs");b.disabled=true;st.textContent="جارٍ التجهيز…";
+  try{const ok=k=>!k.startsWith("sk-ant-"),keys=[...new Set([...K("a").filter(ok),...K("t").filter(ok)])];if(!keys.length)throw new Error("أضف مفتاح Gemini أولًا.");
+    const ac=new(window.AudioContext||window.webkitAudioContext)(),o={tts:"مرحبًا بكم يا أبطال، هيا نتعلم معًا درسًا جديدًا وممتعًا.",say:""};await geminiTts(o,ac,keys);
+    const a=new Audio(o.url);a.onended=()=>{st.textContent=""};await a.play();st.textContent="🔊 يُشغَّل…"}
+  catch(e){st.textContent=e.message||"تعذّر التشغيل"}b.disabled=false}
+$("gvp").onclick=previewVoice;$("gv").addEventListener("change",()=>{gvInfo();try{localStorage.setItem("gv",$("gv").value)}catch(e){}});
 // ---- مكتبة الكتب (PDF) ----
 const BKDB={db:null,async open(){if(this.db)return this.db;this.db=await new Promise((res,rej)=>{const r=indexedDB.open("lesson-books",1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("books",{keyPath:"id"});d.createObjectStore("files",{keyPath:"id"})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return this.db},
   async tx(st,mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction(st,mode),out=fn(t);t.oncomplete=()=>res(out&&out.result!==undefined?out.result:undefined);t.onerror=t.onabort=()=>rej(t.error)})},
@@ -240,18 +253,35 @@ async function loadPdfjs(){if(PDFJS)return PDFJS;
     catch(e2){throw new Error("تعذّر تحميل مكتبة PDF. الملف المحلي pdfjs/pdf.min.js رمز الخادم: "+st+"، والنسخة الاحتياطية من الإنترنت فشلت أيضًا. ارفع مجلد pdfjs إلى GitHub أو تأكد من اتصالك بالإنترنت.")}}}
 const bkPrinted=(m,n)=>m.offset!=null?n-m.offset:null;
 const bkLabel=(m,n)=>{const p=bkPrinted(m,n);return p!=null&&p>=1?"ص"+p:"#"+n};
+const LVN=["الأولى","الثانية","الثالثة","الرابعة","الخامسة"],lvVal=n=>(n>=1&&n<=5)?"السنة "+LVN[n-1]+" ابتدائي":"";
+function bkGuess(name){let lvl="",sub="";const m=name.match(/(?:^|[^0-9])([1-5])\s*[-_ ]?\s*A\.?P/i);if(m)lvl=lvVal(+m[1]);
+  if(!lvl){const a=name.match(/(الأولى|الثانية|الثالثة|الرابعة|الخامسة)/);if(a)lvl=lvVal(LVN.indexOf(a[1])+1)}
+  const t=name.toLowerCase();if(/engl|انجليز|إنجليز/.test(t))sub="اللغة الإنجليزية";else if(/fran[cç]|french|فرنس/.test(t))sub="اللغة الفرنسية";else if(/math|رياض/.test(t))sub="رياضيات";else if(/arab|عربي|لغتي/.test(t))sub="اللغة العربية";else if(/islam|إسلام|اسلام/.test(t))sub="التربية الإسلامية";else if(/scien|علمية/.test(t))sub="التربية العلمية والتكنولوجية";else if(/civic|مدنية/.test(t))sub="التربية المدنية";else if(/hist|تاريخ/.test(t))sub="التاريخ";else if(/geo|جغراف/.test(t))sub="الجغرافيا";
+  return{lvl,sub}}
+async function bookCover(doc,n){const out=[];for(let p=1;p<=Math.min(3,n);p++){const pg=await doc.getPage(p),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(2,800/v0.width)}),c=document.createElement("canvas");c.width=Math.round(v.width);c.height=Math.round(v.height);
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;pg.cleanup();out.push(c.toDataURL("image/jpeg",.75).split(",")[1])}return out}
+async function askVision(b64s,prompt){const keys=K("t").filter(k=>!k.startsWith("sk-ant-"));if(!keys.length)throw new Error("no gemini key");const model=$("tmp").value||"gemini-3.5-flash-lite";
+  const r=await overloadRetry(()=>useKeys(keys,async key=>{const resp=await fetchT("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},
+    body:JSON.stringify({contents:[{parts:[...b64s.map(d=>({inline_data:{mime_type:"image/jpeg",data:d}})),{text:prompt}]}],generationConfig:{responseMimeType:"application/json",maxOutputTokens:800}})},90000);
+    const d=await resp.json();if(!resp.ok)throw keyErr(resp.status,(d.error&&d.error.message)||"خطأ من Gemini");return((d.candidates&&d.candidates[0]&&d.candidates[0].content.parts)||[]).map(p=>p.text||"").join("")},0),true);return parseJ(r)}
+async function detectBook(id,b64s,name){try{const subs=[...$("subs").options].map(o=>o.value),
+  j=await askVision(b64s,`هذه أول صفحات (الغلاف وما يليه) من كتاب مدرسي اسم ملفه «${name}». حدّد المستوى الدراسي والمادة. أعد JSON فقط بهذا الشكل: {"level":رقم السنة الابتدائية من 1 إلى 5 (أو 0 إن لم تكن ابتدائية أو لم يتضح),"subject":"اسم المادة بالعربية؛ اختره من هذه القائمة إن طابقها: ${subs.join("، ")}، وإلا فاكتب اسمها","title":"عنوان الكتاب"}. لا تخمّن إن لم يظهر ذلك بوضوح.`);
+  const m=await BKDB.get("books",id);if(!m)return false;const g=bkGuess(name);m.lvl=lvVal(+j.level)||m.lvl||g.lvl;m.sub=String(j.subject||"").trim()||m.sub||g.sub;m.bt=String(j.title||"").slice(0,80);m.det=1;await BKDB.put("books",m);renderBooks();return true}catch(e){return false}}
+function editBook(m){const sub=prompt("المادة (مثل: اللغة الإنجليزية، رياضيات):",m.sub||"");if(sub===null)return;const lv=prompt("رقم السنة الدراسية من 1 إلى 5 (اتركه فارغًا إن لم تعرف):",m.lvl?String(LVN.findIndex(x=>m.lvl.includes(x))+1):"");if(lv===null)return;
+  BKDB.get("books",m.id).then(mm=>{mm.sub=sub.trim();mm.lvl=lvVal(+lv.trim());mm.det=1;return BKDB.put("books",mm)}).then(renderBooks)}
 async function addBook(file){$("msg").textContent="جارٍ حفظ الكتاب...";
-  try{const L=await loadPdfjs(),task=L.getDocument({data:new Uint8Array(await file.arrayBuffer())}),doc=await task.promise,n=doc.numPages;try{await task.destroy()}catch(e){}
+  try{const L=await loadPdfjs(),task=L.getDocument({data:new Uint8Array(await file.arrayBuffer())}),doc=await task.promise,n=doc.numPages;let cov=[];try{cov=await bookCover(doc,n)}catch(e){}try{await task.destroy()}catch(e){}
     const id="b"+Date.now().toString(36);await BKDB.put("files",{id,blob:file});
-    await BKDB.put("books",{id,name:file.name.replace(/\.pdf$/i,""),size:file.size,pages:n,added:Date.now(),updated:Date.now(),offset:null,done:{},last:0});
+    const g=bkGuess(file.name);await BKDB.put("books",{id,name:file.name.replace(/\.pdf$/i,""),size:file.size,pages:n,added:Date.now(),updated:Date.now(),offset:null,done:{},last:0,lvl:g.lvl,sub:g.sub});
     try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-    $("msg").textContent="";renderBooks()}
+    $("msg").textContent="";renderBooks();
+    if(cov.length&&K("t").some(k=>!k.startsWith("sk-ant-"))){$("msg").textContent="جارٍ التعرّف على المستوى والمادة…";const ok=await detectBook(id,cov,file.name);$("msg").textContent=ok?"تم التعرّف على الكتاب ✓ (يمكنك تعديله بزر ✎).":"تعذّر التعرّف التلقائي، عدّل المستوى والمادة بزر ✎ إن لزم."}}
   catch(e){$("msg").textContent="تعذّر قراءة ملف PDF: "+(e.message||e)}}
 async function renderBooks(){try{const L=(await BKDB.all("books")||[]).sort((a,b)=>b.updated-a.updated),box=$("bklist");box.innerHTML="";
   L.forEach(m=>{const r=document.createElement("div");r.className="bk";const mb=(m.size/1048576).toFixed(1),pr=m.last?("أُنجز حتى "+bkLabel(m,m.last)):"لم تبدأ بعد";
-    r.innerHTML=`<div class="bi"><b></b><small></small></div><button type="button">فتح</button><button class="ghost" type="button">🗑</button>`;
-    r.querySelector("b").textContent=m.name;r.querySelector("small").textContent=m.pages+" صفحة • "+mb+" ميغابايت • "+pr;
-    const[o,d]=r.querySelectorAll("button");o.onclick=()=>openBook(m.id);d.onclick=async()=>{if(confirm("حذف الكتاب «"+m.name+"» وتقدّمه؟")){await BKDB.del(m.id);renderBooks()}};box.appendChild(r)})}catch(e){}}
+    r.innerHTML=`<div class="bi"><b></b><small></small><small class="bl"></small></div><button type="button">فتح</button><button class="ghost" type="button" aria-label="تعديل المستوى والمادة">✎</button><button class="ghost" type="button">🗑</button>`;
+    r.querySelector("b").textContent=m.name;r.querySelector("small").textContent=m.pages+" صفحة • "+mb+" ميغابايت • "+pr;r.querySelector(".bl").textContent=[m.lvl,m.sub].filter(Boolean).join(" • ")||"المستوى والمادة غير محدَّدين (✎)";
+    const[o,e2,d]=r.querySelectorAll("button");o.onclick=()=>openBook(m.id);e2.onclick=()=>editBook(m);d.onclick=async()=>{if(confirm("حذف الكتاب «"+m.name+"» وتقدّمه؟")){await BKDB.del(m.id);renderBooks()}};box.appendChild(r)})}catch(e){}}
 function bkSelUi(){const m=bkMeta;$("bksel").textContent=selPages.length?selPages.map((p,i)=>(i?"الثانية: ":"الأولى: ")+bkLabel(m,p)).join(" • "):"اضغط صفحة لاختيارها (حتى صفحتين)";$("bkgo").disabled=!selPages.length;
   document.querySelectorAll("#bkg .pgc").forEach(c=>{const n=+c.dataset.n,k=selPages.indexOf(n);c.classList.toggle("sel",k>=0);c.querySelector(".sn").textContent=k>=0?(k?"②":"①"):""})}
 function bkDrawThumb(c){const n=+c.dataset.n;thumbQ=thumbQ.then(async()=>{if(!pdfDoc||c.dataset.ok)return;try{const p=await pdfDoc.getPage(n),v0=p.getViewport({scale:1}),v=p.getViewport({scale:200/v0.width}),cv=c.querySelector("canvas");cv.width=Math.round(v.width);cv.height=Math.round(v.height);
@@ -278,8 +308,10 @@ async function pageToFile(n){const p=await pdfDoc.getPage(n),v0=p.getViewport({s
   return new Promise(r=>c.toBlob(b=>r(new File([b],"p"+n+".jpg",{type:"image/jpeg"})),"image/jpeg",.9))}
 async function useSelected(){if(!selPages.length)return;$("bkgo").disabled=true;$("bksel").textContent="جارٍ تجهيز الصفحات...";
   try{const pg=selPages.slice(),fs=[];for(const n of pg)fs.push(await pageToFile(n));
-    SL[0]=await loadImg(fs[0]);SL[1]=fs[1]?await loadImg(fs[1]):null;refreshSlots();curBook={id:bkMeta.id,pages:pg};closeBook();
-    $("msg").textContent="تم تحميل "+(pg.length>1?"الصفحتين":"الصفحة")+" من الكتاب. اختر المستوى والمادة ثم "+(pg.length>1?"«بدء إنشاء الدرس الأول».":"«إنشاء الشرح».");window.scrollTo({top:0,behavior:"smooth"})}
+    SL[0]=await loadImg(fs[0]);SL[1]=fs[1]?await loadImg(fs[1]):null;refreshSlots();curBook={id:bkMeta.id,pages:pg};
+    let filled=false;if(bkMeta.lvl){$("lvl").value=bkMeta.lvl;$("lvl").dispatchEvent(new Event("change",{bubbles:true}));filled=true}if(bkMeta.sub){$("sub").value=bkMeta.sub;$("sub").dispatchEvent(new Event("input",{bubbles:true}));filled=true}
+    closeBook();
+    $("msg").textContent="تم تحميل "+(pg.length>1?"الصفحتين":"الصفحة")+" من الكتاب. "+(filled?"تم ملء المستوى والمادة تلقائيًا. ":"اختر المستوى والمادة. ")+"ثم "+(pg.length>1?"«بدء إنشاء الدرس الأول».":"«إنشاء الشرح».");window.scrollTo({top:0,behavior:"smooth"})}
   catch(e){$("msg").textContent="تعذّر تجهيز الصفحات: "+(e.message||e);$("bkgo").disabled=false}}
 async function learnOffset(printed){if(!curBook||!printed)return;try{const m=await BKDB.get("books",curBook.id);if(!m)return;const off=curBook.pages[0]-printed;if(Math.abs(off)>400||m.offset===off)return;m.offset=off;await BKDB.put("books",m);renderBooks()}catch(e){}}
 async function markBookDone(){if(!curBook)return;try{const m=await BKDB.get("books",curBook.id);if(!m)return;curBook.pages.forEach(p=>{m.done[p]=true});m.last=Math.max(m.last||0,...curBook.pages);m.updated=Date.now();await BKDB.put("books",m);renderBooks()}catch(e){}}
@@ -324,8 +356,11 @@ function refreshSlots(){imgs=SL.filter(Boolean);
   $("x"+n).onclick=()=>{curBook=null;SL[n-1]=null;inp.value="";refreshSlots();$("msg").textContent=""}});
 
 
-(()=>{const o=$("ttlopt");try{o.value=localStorage.getItem("ttlopt")||"0"}catch(e){}o.onchange=()=>{try{localStorage.setItem("ttlopt",o.value)}catch(e){}}})();
-const TOPT=["درسنا لنهار اليوم هو","مازلنا في درس","محور جديد هو","مازلنا في محور"];
+(()=>{const o=$("ttlopt"),c=$("ttlcus"),sh=()=>c.classList.toggle("hide",o.value!=="10");try{o.value=localStorage.getItem("ttlopt")||"0";c.value=localStorage.getItem("ttlcus")||""}catch(e){}if(!o.value)o.value="0";sh();o.onchange=()=>{sh();try{localStorage.setItem("ttlopt",o.value)}catch(e){}};c.oninput=()=>{try{localStorage.setItem("ttlcus",c.value)}catch(e){}}})();
+const TOPT=["درسنا لنهار اليوم هو","مازلنا في درس","محور جديد هو","مازلنا في محور","مرحبًا بكم أعزائي التلاميذ، وفي هذا الدرس سنتعلم معًا","اليوم سنتعلم معًا","هيا بنا نبدأ درسنا","نواصل معًا درسنا","كيف حالكم أبطالي الصغار؟ هيا نتعلم درسًا جديدًا","",""];
+function introLine(){const v=+$("ttlopt").value;if(v===9)return"ابدأ أول خطوة بالشرح مباشرة دون ترحيب ودون مقدمة ودون ذكر عنوان الدرس.";
+  const ph=v===10?$("ttlcus").value.trim():(TOPT[v]||TOPT[0]);if(!ph)return"ابدأ أول خطوة بالشرح مباشرة دون ترحيب ودون مقدمة.";
+  return`في أول خطوة (المقدمة) انطق عنوان الدرس بهذه الصيغة بالضبط: «${ph}» ثم عنوان الدرس كما يظهر في الصورة (نفس قيمة title)، ولا تستعمل صيغة افتتاح أخرى مثل «درس اليوم»، ثم أكمل المقدمة.`}
 // ---- تحليل الدرس ----
 async function runGo(which){
   $("msg").textContent="";BUSY=true;["go","go1","go2"].forEach(i=>$(i).disabled=true);$("lpg").value="";$("lno").value="";
@@ -338,7 +373,7 @@ async function runGo(which){
 حلّل الدرس ثم اشرحه لتلميذ بالدارجة الجزائرية البسيطة والودودة (كما يكلّم معلم جزائري تلاميذ الابتدائي، مع إبقاء المصطلحات الرياضية المعتادة في المدرسة الجزائرية) في ${LX[$("len").value]} متسلسلة (${part===1?"مقدمة، ثم الأفكار، ثم الأمثلة، بلا خلاصة ولا خاتمة":part===2?"تكملة مباشرة بلا مقدمة، ثم الأفكار، ثم الأمثلة، ثم خلاصة وخاتمة":"مقدمة، ثم الأفكار، ثم الأمثلة، ثم خلاصة"}).
 كل خطوة تشير إلى موضع محدد في الصورة (كلمة أو شكل أو جملة أو تمرين).
 المادة المُدخلة: ${$("sub").value.trim()||"غير محددة"}.
-${part===2?"":`في أول خطوة (المقدمة) انطق عنوان الدرس بهذه الصيغة بالضبط: «${TOPT[+$("ttlopt").value]}» ثم عنوان الدرس كما يظهر في الصورة (نفس قيمة title)، ولا تستعمل صيغة افتتاح أخرى مثل «درس اليوم»، ثم أكمل المقدمة.`}\nإن كان الدرس في لغة أجنبية (فرنسية أو إنجليزية، سواء ذُكرت المادة أو استُنتج ذلك من الصور) فاتبع هذه القواعد بدل الشرح العام والعدد المذكور أعلاه:
+${part===2?"":introLine()}\nإن كان الدرس في لغة أجنبية (فرنسية أو إنجليزية، سواء ذُكرت المادة أو استُنتج ذلك من الصور) فاتبع هذه القواعد بدل الشرح العام والعدد المذكور أعلاه:
 (1) غطِّ كل المفردات والجمل والعبارات الظاهرة في الصفحة دون إهمال أي منها، بمعدل عنصر واحد إلى 4 عناصر في كل خطوة. عدد الخطوات يتبع محتوى الصفحة فعلًا (عدد العناصر ÷ 3 تقريبًا، ${part===1?"مع مقدمة قصيرة فقط":part===2?"مع خلاصة قصيرة فقط":"مع مقدمة وخلاصة قصيرتين"})، ${part?"ولا يقل عن 3 ولا يزيد عن 10":"ولا يقل عن 4 ولا يزيد عن 16"}. ممنوع الحشو واختلاق عناصر غير موجودة أو تكرار نفس العنصر في خطوات مختلفة.
 (2) في say اكتب الكلمة أو الجملة الأجنبية بحروفها اللاتينية كما في الكتاب داخل كلام بالدارجة: انطقها أولًا، ثم اشرح معناها بالدارجة، ثم أعدها مرة ثانية ليحفظها الطفل، واطلب منه الترديد معك (مثل: «عاود معايا»).
 (3) شرح المعاني والقواعد بالدارجة الجزائرية فقط، أما الكلمات والجمل الأجنبية فتبقى بلغتها الأصلية دون نقلها إلى الحروف العربية.
@@ -524,7 +559,7 @@ try{KEYS.t=JSON.parse(localStorage.getItem("kt")||"[]");KEYS.a=JSON.parse(localS
     $("tmt").value=localStorage.getItem("tmt")||"";const sh=()=>{const o=$("tm").selectedOptions[0];$("tmdef").textContent="⭐ الافتراضي للتحليل: "+(o?o.textContent:"")};sh();$("tm").addEventListener("change",sh)}}catch(e){}
 $("dia").value="dz";try{if(localStorage.getItem("mdl_v")!=="3"){localStorage.removeItem("mdl");if(/3\.8/.test(localStorage.getItem("tmt")||""))localStorage.removeItem("tmt");localStorage.setItem("mdl_v","3")}}catch(e){}
 try{["mdl","tsh","gv"].forEach(k=>{const v=localStorage.getItem(k);if(v)$(k).value=v})}catch(e){}
-if(!$("mdl").value)$("mdl").selectedIndex=0;
+if(!$("mdl").value)$("mdl").selectedIndex=0;if(!$("gv").value)$("gv").value="Kore";gvInfo();
 ["lvl","sub","lno","lpg"].forEach(k=>{try{const v=localStorage.getItem("f_"+k);if(v)$(k).value=v}catch(e){}$(k).addEventListener("input",()=>{try{localStorage.setItem("f_"+k,$(k).value)}catch(e){}})});
 addEventListener("resize",()=>{if(cur>=0&&steps[cur]){const s=steps[cur];layout(imgs[Math.min(imgs.length-1,+s.image||0)],ok(s.box))}});
 
@@ -595,12 +630,14 @@ async function saveProject(){if(!curPid||!steps.length)return;try{
   await saveMeta();renderProjects()}catch(e){}}
 async function saveAudio(key){const o=key==="outro"?OUT:steps[key];if(!curPid||!o||!o.wav)return;
   try{await DB.put("audio",{k:curPid+":"+key,pid:curPid,key:String(key),sig:o.sig,wav:o.wav});await saveMeta();renderProjects()}catch(e){}}
-async function renderProjects(){try{const L=(await DB.all("meta")||[]).sort((a,b)=>b.updated-a.updated),box=$("plist");box.innerHTML="";$("proj").classList.toggle("hide",!L.length);
-  L.forEach(m=>{const r=document.createElement("div");r.className="pj";
-    r.innerHTML=`<div class="pt"><b></b><small></small></div><button type="button">فتح</button><button class="ghost" type="button">🗑</button>`;
+async function renderProjects(){try{const L=(await DB.all("meta")||[]).sort((a,b)=>b.updated-a.updated);
+  const mk=(m,ov)=>{const r=document.createElement("div");r.className="pj";r.innerHTML=`<div class="pt"><b></b><small></small></div><button type="button">فتح</button><button class="ghost" type="button">🗑</button>`;
     r.querySelector("b").textContent=m.name;r.querySelector("small").textContent=new Date(m.updated).toLocaleString("ar")+" • الصوت "+m.done+"/"+m.n;
-    const [o,d]=r.querySelectorAll("button");o.onclick=()=>openProject(m.id);
-    d.onclick=async()=>{if(!confirm("حذف هذا المشروع وأصواته المحفوظة؟"))return;await DB.delPid(m.id);if(curPid===m.id)curPid=null;renderProjects()};box.appendChild(r)})}catch(e){}}
+    const[o,d]=r.querySelectorAll("button");o.onclick=()=>{if(ov)$("pjv").classList.add("hide");openProject(m.id)};
+    d.onclick=async()=>{if(!confirm("حذف هذا المشروع وأصواته المحفوظة؟"))return;await DB.delPid(m.id);if(curPid===m.id)curPid=null;renderProjects()};return r};
+  const box=$("plist");box.innerHTML="";$("proj").classList.toggle("hide",!L.length);L.forEach(m=>box.appendChild(mk(m,false)));
+  const b2=$("pjl");b2.innerHTML="";if(!L.length)b2.innerHTML='<div class="sub">لا توجد مشاريع محفوظة بعد.</div>';L.forEach(m=>b2.appendChild(mk(m,true)))}catch(e){}}
+$("pjb").onclick=()=>{renderProjects();$("pjv").classList.remove("hide")};$("pjx").onclick=()=>$("pjv").classList.add("hide");
 async function openProject(id){stopAll();$("msg").textContent="جارٍ فتح المشروع...";
   try{const d=await DB.get("data",id);if(!d)throw new Error("المشروع غير موجود.");
     const f=d.fields||{};["lvl","sub","lno","lpg","mdl","tmt","gv","tsh","len"].forEach(k=>{if(f[k]!=null&&$(k))$(k).value=f[k]});
@@ -639,7 +676,7 @@ function ttsReq(model,txt,song){const gc={responseModalities:["AUDIO"],speechCon
   if(/3\.8/.test(model)){const c={contents:[{parts:[{text:txt}]}],generationConfig:gc};if(TTS38==="sys")c.systemInstruction={parts:[{text:song?"You are a singing voice. Sing ONLY the user's text, exactly as written, and never read these instructions aloud. Style: a children's song in English, cheerful and warm, clear steady rhythm and a simple catchy melody, moderate pace, a short pause between lines, every word pronounced clearly.":"You are a text-to-speech voice. Speak ONLY the user's text, exactly as written, and never read these instructions aloud. Style: Algerian Arabic (Darija), the warm, clear voice of a primary-school teacher, calm pace. Any French or English words or sentences must be pronounced slowly and clearly with accurate native pronunciation, with a brief pause before and after each one."}]};return c}
   return{contents:[{parts:[{text:(song?SONG_DIR:TTS_DIR)+txt}]}],generationConfig:gc}}
 async function geminiTts(i,ac,keys){
-  const o=i==="outro"?OUT:steps[i],txt=o.tts||o.say;
+  const o=i==="outro"?OUT:(typeof i==="object"?i:steps[i]),txt=o.tts||o.say;
   const d=await useKeys(keys,async key=>{
     const MN=$("tmt").value.trim()||$("mdl").value;
     for(let a=0;a<3;a++){
