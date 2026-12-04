@@ -75,6 +75,12 @@ button:disabled{opacity:.45;cursor:default}
 .pj{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
 .pt{flex:1;min-width:0}.pt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt small{display:block;color:var(--mute)}
 .hide{display:none!important}
+#stp{display:none;flex-wrap:wrap;gap:6px;margin-bottom:10px}#player.auto #stp{display:flex}
+#stp span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.8rem;color:var(--mute);background:var(--card)}
+#stp span.done{background:#16a34a;border-color:#16a34a;color:#fff}#stp span.act{background:#2563eb;border-color:#2563eb;color:#fff}#stp span.fail{background:#dc2626;border-color:#dc2626;color:#fff}
+#player.auto #frame,#player.auto #bar,#player.auto #cap,#player.auto #prow,#player.auto #fs{display:none}
+#nw2{display:none}#player.auto #nw2{display:inline-block}
+#up.auto #fields,#up.auto #goRow,#up.auto #lib,#up.auto #proj{display:none!important}
 #bkp{position:fixed;inset:0;z-index:70;background:#0b1220;display:flex;flex-direction:column}
 .pvbar{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;background:var(--card)}.pvbar b{flex:1;text-align:center}
 #pvs{flex:1;overflow:auto;touch-action:pan-x pan-y;background:#1f2937;text-align:center;-webkit-overflow-scrolling:touch}
@@ -119,17 +125,17 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
 <button id="pjb" type="button" aria-label="المشاريع المنجزة" title="المشاريع المنجزة">📁</button>
 <button id="gear" type="button" aria-label="الإعدادات" title="الإعدادات">⚙️</button>
 <main>
-<h1>📚 شارح الدروس التفاعلي <span id="appver" dir="ltr">v4.7</span></h1>
+<h1>📚 شارح الدروس التفاعلي <span id="appver" dir="ltr">v4.8</span></h1>
 <p class="sub">ارفع صورة أو صورتين من كتاب الابتدائي وسيشرح لك التطبيق الدرس خطوة بخطوة.</p>
 
 <section id="up" class="card">
   <div id="lib"><div class="libh"><b>📚 كتبي</b><button type="button" class="ghost" id="bkadd">＋ إضافة كتاب PDF</button><input id="bkf" type="file" accept="application/pdf" hidden></div><div id="bklist"></div></div>
   <div class="slots">
-    <div class="slot" id="sl1"><label class="drop" for="f"><span>① الصورة الأولى</span><img id="th1" alt=""><input id="f" type="file" accept="image/*" hidden></label><button type="button" class="sx hide" id="x1" aria-label="إزالة الصورة الأولى">✕</button></div>
-    <div class="slot" id="sl2"><label class="drop" for="f2"><span>② الصورة الثانية (تكملة، اختيارية)</span><img id="th2" alt=""><input id="f2" type="file" accept="image/*" hidden></label><button type="button" class="sx hide" id="x2" aria-label="إزالة الصورة الثانية">✕</button></div>
+    <div class="slot" id="sl1"><label class="drop" for="f"><span>① الصورة الأولى</span><img id="thb1" alt=""><input id="f" type="file" accept="image/*" hidden></label><button type="button" class="sx hide" id="x1" aria-label="إزالة الصورة الأولى">✕</button></div>
+    <div class="slot" id="sl2"><label class="drop" for="f2"><span>② الصورة الثانية (تكملة، اختيارية)</span><img id="thb2" alt=""><input id="f2" type="file" accept="image/*" hidden></label><button type="button" class="sx hide" id="x2" aria-label="إزالة الصورة الثانية">✕</button></div>
   </div>
   
-  <div class="fld">
+  <div class="fld" id="fields">
     <div class="w"><label for="lvl">المستوى الدراسي</label><select id="lvl"><option value="">— اختر المستوى —</option><option value="السنة الأولى ابتدائي">السنة الأولى ابتدائي</option><option value="السنة الثانية ابتدائي">السنة الثانية ابتدائي</option><option value="السنة الثالثة ابتدائي">السنة الثالثة ابتدائي</option><option value="السنة الرابعة ابتدائي">السنة الرابعة ابتدائي</option><option value="السنة الخامسة ابتدائي">السنة الخامسة ابتدائي</option></select></div>
     <div style="grid-column:1/-1"><label for="sub">المادة</label><input id="sub" list="subs" placeholder="مثال: رياضيات"><datalist id="subs"><option value="رياضيات"><option value="اللغة العربية"><option value="التربية الإسلامية"><option value="التربية العلمية والتكنولوجية"><option value="التربية المدنية"><option value="التاريخ"><option value="الجغرافيا"><option value="اللغة الفرنسية"><option value="اللغة الإنجليزية"></datalist></div>
     <input id="lno" type="hidden">
@@ -137,7 +143,7 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
     <div class="w"><label for="ttlopt">مقدمات الدرس</label><select id="ttlopt"><option value="0">1- «درسنا لنهار اليوم هو…»</option><option value="1">2- «مازلنا في درس…»</option><option value="2">3- «محور جديد هو…»</option><option value="3">4- «مازلنا في محور…»</option><option value="4">5- ترحيب: «مرحبًا بكم أعزائي التلاميذ…»</option><option value="5">6- «اليوم سنتعلم معًا…»</option><option value="6">7- «هيا بنا نبدأ درسنا…»</option><option value="7">8- «نواصل معًا درسنا…»</option><option value="8">9- «كيف حالكم أبطالي الصغار؟…»</option><option value="9">10- بلا مقدمة (ابدأ الشرح مباشرة)</option><option value="10">11- ✏️ مقدمة مخصصة…</option></select><input id="ttlcus" class="hide" dir="rtl" placeholder="اكتب عبارة المقدمة، مثل: هيا بنا نبدأ درسنا" style="margin-top:6px"></div>
     <div class="w" style="color:var(--mute);font-size:.85rem">عنوان الدرس يُستخرج تلقائيًا من الصورة، ويظهر مع هذه المعلومات في مقدمة الفيديو.</div>
   </div>
-  <div class="row"><button id="go" disabled>✨ إنشاء الشرح</button><button id="go1" class="hide">✨ بدء إنشاء الدرس الأول</button><button id="go2" class="hide" disabled>✨ بدء إنشاء الدرس الثاني</button><span id="st"></span></div>
+  <div class="row" id="goRow"><button id="go" disabled>✨ إنشاء الشرح</button><button id="go1" class="hide">✨ بدء إنشاء الدرس الأول</button><button id="go2" class="hide" disabled>✨ بدء إنشاء الدرس الثاني</button><span id="st"></span></div>
   <div id="msg"></div>
   <div id="proj" class="hide"><h3 style="margin:20px 0 8px;font-size:1rem">📁 مشاريعي المحفوظة</h3><div id="plist"></div></div>
 </section>
@@ -152,9 +158,10 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
   <h3>🖼 شعار القناة (اختياري، يظهر أعلى يمين الفيديو)</h3>
   <div class="row"><label class="drop" for="lgf" style="flex:1;margin:0">اضغط لرفع صورة الشعار<input id="lgf" type="file" accept="image/*" hidden></label><img id="lgp" class="hide" alt="الشعار"><button class="ghost hide" id="lgx" type="button">إزالة</button></div>
   <h3>🧠 النماذج</h3>
-  <select id="tm" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" dir="ltr"></select><div id="tmdef" class="sub" style="margin:-2px 0 10px"></div><div class="sub" style="margin:2px 0 4px">النموذج الاحتياطي (يُجرَّب تلقائيًا عند ازدحام النموذج الأساسي)</div><select id="tmb" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" dir="ltr"></select><div class="sub" style="margin:2px 0 4px">نموذج تجهيز نص النطق (إعادة كتابة النص للصوت، مهمة بسيطة تكفيها نماذج خفيفة)</div><select id="tmp" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" dir="ltr"></select>
+  <select id="tm" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" dir="ltr"></select><div id="tmdef" class="sub" style="margin:-2px 0 10px"></div><div class="sub" style="margin:2px 0 4px">النموذج الاحتياطي (يُجرَّب تلقائيًا عند ازدحام النموذج الأساسي)</div><select id="tmb" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" dir="ltr"></select><div class="sub" style="margin:2px 0 4px">نموذج تجهيز نص النطق (إعادة كتابة النص للصوت، مهمة بسيطة تكفيها نماذج خفيفة)</div><select id="tmp" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" dir="ltr"></select><div class="row" style="margin-top:6px"><button type="button" class="ghost" id="mfb">🔄 جلب النماذج المتاحة لمفتاحي</button></div><div id="mfs" class="sub" style="margin:4px 0 10px"></div>
   <input id="tmt" placeholder="نموذج الصوت (اختياري، يتجاوز القائمة)" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" dir="ltr" autocomplete="off">
   <h3>🗣 صاحب الصوت</h3><select id="gv" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px" title="صاحب الصوت"><optgroup label="♀ أصوات نسائية"><option value="Kore">♀ Kore — حازمة واضحة</option><option value="Leda">♀ Leda — شابّة نشطة</option><option value="Sulafat">♀ Sulafat — دافئة</option><option value="Aoede">♀ Aoede — منعشة خفيفة</option><option value="Zephyr">♀ Zephyr — مشرقة</option><option value="Callirrhoe">♀ Callirrhoe — مريحة</option><option value="Autonoe">♀ Autonoe — مشرقة</option><option value="Despina">♀ Despina — سلسة</option><option value="Erinome">♀ Erinome — واضحة</option><option value="Laomedeia">♀ Laomedeia — نشطة</option><option value="Achernar">♀ Achernar — ناعمة</option><option value="Gacrux">♀ Gacrux — ناضجة</option><option value="Pulcherrima">♀ Pulcherrima — مباشرة</option><option value="Vindemiatrix">♀ Vindemiatrix — لطيفة</option></optgroup><optgroup label="♂ أصوات رجالية"><option value="Puck">♂ Puck — نشط ومرح</option><option value="Charon">♂ Charon — إخباري هادئ</option><option value="Fenrir">♂ Fenrir — متحمس</option><option value="Orus">♂ Orus — حازم</option><option value="Achird">♂ Achird — ودود</option><option value="Sadaltager">♂ Sadaltager — خبير</option><option value="Rasalgethi">♂ Rasalgethi — إخباري</option><option value="Algieba">♂ Algieba — سلس</option><option value="Umbriel">♂ Umbriel — مريح</option><option value="Iapetus">♂ Iapetus — واضح</option><option value="Schedar">♂ Schedar — متزن</option><option value="Alnilam">♂ Alnilam — حازم</option><option value="Sadachbia">♂ Sadachbia — حيوي</option><option value="Zubenelgenubi">♂ Zubenelgenubi — عفوي</option><option value="Enceladus">♂ Enceladus — هامس</option><option value="Algenib">♂ Algenib — خشن</option></optgroup></select><div id="gvd" class="sub" style="margin:-2px 0 8px"></div><div class="row"><button type="button" class="ghost" id="gvp">🔊 استماع لعيّنة</button><span id="gvs" class="sub"></span></div><div class="sub" style="margin:4px 0 10px">♀ نسائي، ♂ رجالي، والوصف تقريبي من توثيق Google ويُفضَّل أن تسمع العيّنة قبل الاعتماد.</div>
+  <h3>🎬 الفيديو والصوت</h3><div class="sub" style="margin:2px 0 4px">ما يحدث بعد اكتمال التحليل</div><select id="autom" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px"><option value="full">تلقائي كامل: الصوت ثم تسجيل الفيديو ثم التحميل ثم العنوان والوصف</option><option value="review">تلقائي حتى الصوت، ثم أعرض الفيديو لأعاينه قبل التسجيل</option><option value="manual">يدوي (الطريقة القديمة: أعرض الفيديو مباشرة)</option></select><div class="sub" style="margin:2px 0 4px">ألوان الفيديو</div><select id="th2" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px"><option value="0">🎨 أزرق</option><option value="1">أخضر</option><option value="2">برتقالي</option><option value="3">بنفسجي</option></select><div class="sub" style="margin:2px 0 4px">دقة الفيديو</div><select id="res" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px"><option value="1920">1080p</option><option value="1280">720p</option></select><div class="sub" style="margin:2px 0 4px">نموذج الصوت</div><select id="mdl" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px"></select><div class="sub" style="margin:2px 0 4px">تشكيل نص الصوت</div><select id="tsh" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px"><option value="light">تشكيل خفيف</option><option value="none">بلا تشكيل</option><option value="full">تشكيل كامل</option></select>
   <h3>📏 طول الشرح</h3>
   <div class="row"><select id="len" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="s">شرح مختصر</option><option value="m" selected>شرح متوسط</option><option value="l">شرح مفصّل</option></select></div>
   <div class="row" id="instrow" style="margin-top:16px"><button class="ghost hide" id="inst" type="button">📲 تثبيت التطبيق على الهاتف</button><span class="sub" id="insth"></span></div>
@@ -162,10 +169,11 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
 </section>
 
 <section id="player" class="hide">
+  <div id="stp"><span data-s="1">① التحليل</span><span data-s="2">② الصوت</span><span data-s="3">③ التسجيل</span><span data-s="4">④ التحميل</span><span data-s="5">⑤ العنوان والوصف</span></div>
   <div id="frame"><div id="cam"><img id="im" alt="صفحة الدرس"><svg id="ov" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="fl"></div></div><div id="badge"></div></div>
   <div id="bar"><i></i></div>
   <div id="cap" aria-live="polite"></div>
-  <div class="row">
+  <div class="row" id="prow">
     <button id="pp">⏸ إيقاف</button>
     <button class="ghost" id="pv">السابق</button>
     <button class="ghost" id="nx">التالي</button>
@@ -174,22 +182,39 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
     <button class="ghost" id="nw">درس جديد</button>
   </div>
   <div class="row">
-    <select id="th2" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="0">🎨 أزرق</option><option value="1">أخضر</option><option value="2">برتقالي</option><option value="3">بنفسجي</option></select>
-    <select id="res" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="1920">1080p</option><option value="1280">720p</option></select>
+    
+    
     
     <button class="ghost" id="fs">⛶ ملء الشاشة</button>
-    <input id="dia" type="hidden" value="dz"><span class="chk">🗣 الدارجة الجزائرية</span><select id="mdl" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="gemini-3.1-flash-tts-preview">Gemini 3.1 TTS — الافتراضي (مجرَّب)</option><option value="gemini-3.8-flash-tts">Gemini 3.8 TTS — جديد</option><option value="gemini-2.5-flash-preview-tts">Gemini 2.5 TTS</option></select><select id="tsh" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="light">تشكيل خفيف</option><option value="none">بلا تشكيل</option><option value="full">تشكيل كامل</option></select><button id="ga">🎙 إنشاء الصوت</button>
+    <input id="dia" type="hidden" value="dz"><button id="ga">🎙 إنشاء الصوت</button>
     <button class="ghost" id="da" disabled>⬇ تحميل الصوت WAV</button>
-    <button class="ghost" id="pb">📝 العنوان والوصف</button><button class="ghost" id="cv">🖼 تحميل الغلاف</button><button class="ghost" id="dv">🎬 تحميل الفيديو مع الصوت</button><button class="ghost hide" id="cx">✖ إلغاء التسجيل</button>
+    <button class="ghost" id="pb">📝 العنوان والوصف</button><button class="ghost" id="cv">🖼 تحميل الغلاف</button><button class="ghost" id="dv">🎬 تحميل الفيديو مع الصوت</button><button class="ghost hide" id="cx">✖ إلغاء التسجيل</button><button class="ghost" id="nw2">🔄 درس جديد</button>
     <span id="vst" style="color:var(--mute)"></span>
   </div>
 </section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let TMO=null,OVMSG="",SLK=1,STG="",BUSY=false;const PARTS={1:null,2:null};
+let TMO=null,OVMSG="",SLK=1,STG="",BUSY=false,PUBP=null;const REC={done:null,res:()=>{}};const PARTS={1:null,2:null};
 const MODELS=[["gemini-3.8-flash","مجاني","بطيء"],["gemini-3.5-flash-lite","مجاني","سريع"],["gemini-3.1-flash-lite","مجاني","سريع"],["gemini-3.1-pro-preview","مجاني","بطيء"],["gemini-3.6-flash","مدفوع","سريع"],["gemini-3-flash-preview","مدفوع","سريع"],["gemini-4-argon","مدفوع","بطيء"]];
-function fillModels(el,def){el.innerHTML=MODELS.map(([id,pay,sp])=>`<option value="${id}">${id} — ${pay} • ${sp}</option>`).join("")}
+let MX={text:[],tts:[],avail:null};try{MX=Object.assign(MX,JSON.parse(localStorage.getItem("mx")||"{}"))}catch(e){}
+const STATIC_TTS=[["gemini-3.1-flash-tts-preview","Gemini 3.1 TTS — الافتراضي (مجرَّب)"],["gemini-3.8-flash-tts","Gemini 3.8 TTS — جديد"],["gemini-2.5-flash-preview-tts","Gemini 2.5 TTS"]];
+const mxMark=id=>MX.avail&&!MX.avail.includes(id)?" ⚠ غير ظاهر لمفتاحك":"";
+function fillModels(el){const known=new Set(MODELS.map(m=>m[0])),ex=(MX.text||[]).filter(id=>!known.has(id));
+  el.innerHTML=MODELS.map(([id,pay,sp])=>`<option value="${id}">${id} — ${pay} • ${sp}${mxMark(id)}</option>`).join("")+ex.map(id=>`<option value="${id}">${id} — من حسابك</option>`).join("")}
+function fillTts(){const el=$("mdl"),v=el.value,known=new Set(STATIC_TTS.map(m=>m[0])),ex=(MX.tts||[]).filter(id=>!known.has(id));
+  el.innerHTML=STATIC_TTS.map(([id,t])=>`<option value="${id}">${t}${mxMark(id)}</option>`).join("")+ex.map(id=>`<option value="${id}">${id} — من حسابك</option>`).join("");if(v&&[...el.options].some(o=>o.value===v))el.value=v}
+function refillModels(){for(const id of["tm","tmp","tmb"]){const el=$(id),v=el.value;fillModels(el);if(v){if(![...el.options].some(o=>o.value===v)){const o=document.createElement("option");o.value=v;o.textContent=v+" (مخصص)";el.appendChild(o)}el.value=v}}fillTts();$("tm").dispatchEvent(new Event("change"))}
+async function fetchModels(){const b=$("mfb"),st=$("mfs");b.disabled=true;st.textContent="جارٍ الجلب…";
+  try{const keys=K("t").filter(k=>!k.startsWith("sk-ant-"));if(!keys.length)throw new Error("أضف مفتاح Gemini أولًا.");let all=[],tok="";
+    for(let p=0;p<6;p++){const r=await fetchT("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200"+(tok?"&pageToken="+encodeURIComponent(tok):""),{headers:{"x-goog-api-key":keys[0]}},30000),d=await r.json();if(!r.ok)throw new Error((d.error&&d.error.message)||"خطأ "+r.status);all=all.concat(d.models||[]);tok=d.nextPageToken||"";if(!tok)break}
+    const ids=[...new Set(all.filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>String(m.name).replace(/^models\//,"")).filter(id=>/^gemini-/.test(id)))];
+    const tts=ids.filter(id=>/tts/i.test(id)),text=ids.filter(id=>!/tts|image|embed|live|audio|robot|computer|imagen|veo|lyria|banana/i.test(id));
+    const knownT=new Set(MODELS.map(m=>m[0])),knownS=new Set(STATIC_TTS.map(m=>m[0])),nw=text.filter(id=>!knownT.has(id)).length,nt=tts.filter(id=>!knownS.has(id)).length;
+    MX={text,tts,avail:ids,at:Date.now()};try{localStorage.setItem("mx",JSON.stringify(MX))}catch(e){}refillModels();
+    const miss=MODELS.filter(m=>!ids.includes(m[0])).map(m=>m[0]);
+    st.textContent="تم جلب "+ids.length+" نموذجًا من حسابك ("+nw+" جديدًا للتحليل، "+nt+" للصوت)."+(miss.length?" غير ظاهر لمفتاحك: "+miss.join("، ")+" (علّمتُها بـ ⚠).":"")}
+  catch(e){st.textContent="تعذّر الجلب: "+(e.message||e)}b.disabled=false}
 const TM=()=>(TMO||$("tm").value.trim()||"gemini-3.8-flash"),KEYS={t:[],a:[]},K=k=>KEYS[k].map(x=>String(x).trim()).filter(Boolean),LOGO={el:null};
 async function fetchT(u,o,ms,rt){ms=ms||120000;const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms),tmo=()=>{const x=new Error("انتهت مهلة الانتظار ("+Math.round(ms/1000)+" ث). Gemini بطيء الآن؛ أعد المحاولة بعد قليل أو جرّب نموذجًا أسرع في خانة «النموذج» بالإعدادات.");x.retry=!!rt;return x};
   let r;try{r=await fetch(u,{...o,signal:c.signal})}catch(e){clearTimeout(tm);if(e.name==="AbortError")throw tmo();const x=new Error("تعذّر الاتصال بالخادم: "+(e.message||e));x.retry=true;throw x}
@@ -344,7 +369,7 @@ function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectUR
   im.onerror=rej;im.src=u})}
 const SL=[null,null];
 function refreshSlots(){imgs=SL.filter(Boolean);
-  [1,2].forEach(n=>{const i=SL[n-1];$("sl"+n).classList.toggle("has",!!i);$("x"+n).classList.toggle("hide",!i);if(i)$("th"+n).src=i.url;else $("th"+n).removeAttribute("src")});
+  [1,2].forEach(n=>{const i=SL[n-1];$("sl"+n).classList.toggle("has",!!i);$("x"+n).classList.toggle("hide",!i);if(i)$("thb"+n).src=i.url;else $("thb"+n).removeAttribute("src")});
   const two=!!(SL[0]&&SL[1]),sg=n=>SL[n]?SL[n].blob.size+":"+SL[n].w+"x"+SL[n].h:"",ok1=!!(PARTS[1]&&PARTS[1].sig===sg(0)),ok2=!!(PARTS[2]&&PARTS[2].sig===sg(1));
   $("go").classList.toggle("hide",two);$("go1").classList.toggle("hide",!two);$("go2").classList.toggle("hide",!two);
   $("go1").textContent=ok1?"🔄 إعادة إنشاء الدرس الأول":"✨ بدء إنشاء الدرس الأول";$("go2").textContent=ok2?"🔄 إعادة إنشاء الدرس الثاني":"✨ بدء إنشاء الدرس الثاني";
@@ -433,7 +458,7 @@ ${part===2?"":introLine()}\nإن كان الدرس في لغة أجنبية (ف�
     const usedAlt=TMO;TMO=null;OVMSG="";snapAll();curDia="dz";audioDia=null;OUT.buf=OUT.url=OUT.wav=OUT.sig=null;
     if(!steps.length) throw new Error("لم أستطع فهم الدرس، جرّب صورة أوضح.");
     curPid="p"+Date.now().toString(36);await saveProject();
-    start();if(usedAlt)$("msg").textContent="ملاحظة: النموذج المحدد كان مزدحمًا، فتم التحليل بالنموذج البديل "+usedAlt+".";
+    afterAnalysis();if(usedAlt)$("msg").textContent="ملاحظة: النموذج المحدد كان مزدحمًا، فتم التحليل بالنموذج البديل "+usedAlt+".";
   }catch(e){
     TMO=null;OVMSG="";$("msg").textContent=e.code==="not_granted"?"لم تتم الموافقة على استخدام الذكاء الاصطناعي.":((e.overload?"النموذج مزدحم عند Google حاليًا (ليس خللًا في التطبيق) وفشلت المحاولات التلقائية، جرّب بعد دقائق أو بدّل النموذج من الإعدادات.\n":"")+(e.message||"حدث خطأ، حاول مرة أخرى.")+(PARTS[1]&&imgs.length>1?"\nما اكتمل من الأجزاء محفوظ، ولن يُعاد إلا الجزء الذي تضغط عليه.":""));STG="";
   }finally{
@@ -442,7 +467,7 @@ ${part===2?"":introLine()}\nإن كان الدرس في لغة أجنبية (ف�
 $("go").onclick=()=>runGo(0);$("go1").onclick=()=>runGo(1);$("go2").onclick=()=>runGo(2);
 
 // ---- العرض ----
-function start(){$("up").classList.add("hide");$("player").classList.remove("hide");playing=true;$("pp").textContent="⏸ إيقاف";
+function start(){$("up").classList.remove("auto");$("player").classList.remove("auto");$("up").classList.add("hide");$("player").classList.remove("hide");playing=true;$("pp").textContent="⏸ إيقاف";
   requestAnimationFrame(()=>show(0));updGa()}
 function stopAll(){tok++;clearTimeout(timer);clearInterval(typer);try{speechSynthesis.cancel()}catch(e){}if(window._a)window._a.pause()}
 function layout(img,b,ov){
@@ -531,7 +556,23 @@ $("nx").onclick=()=>show(cur+1);
 $("pv").onclick=()=>show(cur-1);
 $("rs").onclick=()=>{playing=true;$("pp").textContent="⏸ إيقاف";show(0)};
 $("snd").onchange=()=>{if(cur>=0)show(cur)};
-$("nw").onclick=()=>{stopAll();renderProjects();$("player").classList.add("hide");$("up").classList.remove("hide")};
+function stg(n,fail){document.querySelectorAll("#stp span").forEach(sp=>{const k=+sp.dataset.s;sp.className=k<n?"done":k===n?(fail?"fail":"act"):""})}
+function enterAuto(){$("up").classList.add("auto");$("up").classList.remove("hide");$("player").classList.remove("hide");$("player").classList.add("auto");const pb=$("pub");if(pb)pb.remove();const pv=$("vprev");if(pv)pv.innerHTML="";vst("");stg(2)}
+function leaveAuto(){$("up").classList.remove("auto");$("player").classList.remove("auto");refreshSlots()}
+async function autoRun(mode){let wl=null;try{wl=await navigator.wakeLock.request("screen")}catch(e){}
+  try{enterAuto();
+    if(!(K("a").length||K("t").length)){vst("أضف مفتاح Gemini للصوت من الإعدادات ⚙️ ثم اضغط «إنشاء الصوت».");stg(2,true);return}
+    if(!await genAudio()){stg(2,true);return}
+    if(mode==="review"){leaveAuto();start();return}
+    stg(3);$("dv").onclick();const ok=await Promise.race([REC.done,new Promise(r=>setTimeout(()=>r(false),45*60*1000))]);
+    if(!ok){stg(3,true);return}
+    stg(4);stg(5);try{await PUBP}catch(e){}stg(6);vst("اكتمل ✅ تم تحميل الفيديو وجُهّز العنوان والوصف.");const pb=$("pub");if(pb)pb.scrollIntoView({behavior:"smooth",block:"start"})}
+  catch(e){vst("تعذّر إكمال المراحل: "+(e.message||e))}
+  finally{if(wl)wl.release().catch(()=>{})}}
+function afterAnalysis(){const m=$("autom").value||"full";if(m==="manual")start();else autoRun(m)}
+$("nw").onclick=()=>{stopAll();leaveAuto();renderProjects();$("player").classList.add("hide");$("up").classList.remove("hide")};$("nw2").onclick=()=>$("nw").onclick();
+(()=>{const f=(id,k)=>{try{const v=localStorage.getItem(k);if(v&&[...$(id).options].some(o=>o.value===v))$(id).value=v}catch(e){}$(id).addEventListener("change",()=>{try{localStorage.setItem(k,$(id).value)}catch(e){}})};f("autom","autom");f("th2","th2");f("res","res");f("tsh","tsh");f("mdl","mdl")})();
+$("mfb").onclick=fetchModels;
 // ---- الإعدادات ----
 function saveKeys(){try{localStorage.setItem("kt",JSON.stringify(KEYS.t));localStorage.setItem("ka",JSON.stringify(KEYS.a))}catch(e){}}
 function kc(k){const n=K(k).length;$("kc_"+k).textContent=n?"عدد المفاتيح: "+n:"لا توجد مفاتيح"}
@@ -554,7 +595,7 @@ $("ck").onclick=()=>{if(!confirm("مسح كل المفاتيح والشعار و
   KEYS.t=[];KEYS.a=[];$("tm").value="gemini-3.8-flash";$("tmt").value="";$("tmp").value="gemini-3.5-flash-lite";$("tmb").value="gemini-3.6-flash";$("tm").dispatchEvent(new Event("change"));setLogo("");renderKeys()};
 try{KEYS.t=JSON.parse(localStorage.getItem("kt")||"[]");KEYS.a=JSON.parse(localStorage.getItem("ka")||"[]");
   const old=localStorage.getItem("ak");if(old&&!K("t").length)KEYS.t=[old];
-  const lg=localStorage.getItem("logo");if(lg)setLogo(lg);const ln=localStorage.getItem("len");if(ln)$("len").value=ln;{const DT="gemini-3.8-flash",DP="gemini-3.5-flash-lite";fillModels($("tm"));fillModels($("tmp"));fillModels($("tmb"));
+  const lg=localStorage.getItem("logo");if(lg)setLogo(lg);const ln=localStorage.getItem("len");if(ln)$("len").value=ln;{const DT="gemini-3.8-flash",DP="gemini-3.5-flash-lite";fillModels($("tm"));fillModels($("tmp"));fillModels($("tmb"));fillTts();try{const v=localStorage.getItem("mdl");if(v&&[...$("mdl").options].some(o=>o.value===v))$("mdl").value=v}catch(e){}
     for(const[k,d]of[["tm",DT],["tmp",DP],["tmb","gemini-3.6-flash"]]){const v=localStorage.getItem(k)||d;if(![...$(k).options].some(o=>o.value===v)){const o=document.createElement("option");o.value=v;o.textContent=v+" (مخصص)";$(k).appendChild(o)}$(k).value=v}
     $("tmt").value=localStorage.getItem("tmt")||"";const sh=()=>{const o=$("tm").selectedOptions[0];$("tmdef").textContent="⭐ الافتراضي للتحليل: "+(o?o.textContent:"")};sh();$("tm").addEventListener("change",sh)}}catch(e){}
 $("dia").value="dz";try{if(localStorage.getItem("mdl_v")!=="3"){localStorage.removeItem("mdl");if(/3\.8/.test(localStorage.getItem("tmt")||""))localStorage.removeItem("tmt");localStorage.setItem("mdl_v","3")}}catch(e){}
@@ -937,9 +978,9 @@ let cancelled=false;
 $("cx").onclick=()=>{cancelled=true};
 $("fs").onclick=()=>{const f=$("frame");(f.requestFullscreen||f.webkitRequestFullscreen||(()=>{})).call(f)};
 $("dv").onclick=async()=>{
-  if(!steps.length)return;stopAll();$("dv").disabled=true;cancelled=false;$("cx").classList.remove("hide");
-  if((K("a").length||K("t").length)&&!audioReady()){if(!await genAudio()){$("dv").disabled=false;$("cx").classList.add("hide");return}}
-  genPub();vst("تجهيز الفيديو...");
+  REC.done=new Promise(r=>{REC.res=r});if(!steps.length){REC.res(false);return}stopAll();$("dv").disabled=true;cancelled=false;$("cx").classList.remove("hide");
+  if((K("a").length||K("t").length)&&!audioReady()){if(!await genAudio()){$("dv").disabled=false;$("cx").classList.add("hide");REC.res(false);return}}
+  PUBP=genPub();vst("تجهيز الفيديو...");
   try{await document.fonts.load("800 40px Cairo");await document.fonts.load("700 40px Cairo");await document.fonts.load("600 40px 'Playpen Sans Arabic'","قناة دروس الابتدائي khaled@gmail.com");await document.fonts.load("700 40px Caveat","khaledkoudja2222@gmail.com")}catch(e){}
   await Promise.all(imgs.map(i=>new Promise(r=>{const e=new Image();e.onload=()=>{i.el=e;r()};e.src=i.url})));
   const RW=+$("res").value,sc=RW/1920,T=timeline(),cv=document.createElement("canvas");cv.width=RW;cv.height=Math.round(RW*9/16);const x0=cv.getContext("2d");
@@ -955,8 +996,8 @@ $("dv").onclick=async()=>{
   const rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:RW>1500?10e6:5e6}),ch=[];let wl=null;
   try{wl=await navigator.wakeLock.request("screen")}catch(e){}
   rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
-  rec.onstop=()=>{$("cx").classList.add("hide");const mp4=mt.startsWith("video/mp4");if(cancelled){vst("أُلغي التسجيل.");$("dv").disabled=false;if(ac)ac.close();if(wl)wl.release().catch(()=>{});return}dl(new Blob(ch,{type:mt.split(";")[0]}),vname()+"."+(mp4?"mp4":"webm"));markBookDone();
-    vst("تم تحميل الفيديو ✅ "+RW+"×"+cv.height);$("dv").disabled=false;if(ac)ac.close();if(wl)wl.release().catch(()=>{})};
+  rec.onstop=()=>{$("cx").classList.add("hide");const mp4=mt.startsWith("video/mp4");if(cancelled){vst("أُلغي التسجيل.");$("dv").disabled=false;if(ac)ac.close();if(wl)wl.release().catch(()=>{});REC.res(false);return}dl(new Blob(ch,{type:mt.split(";")[0]}),vname()+"."+(mp4?"mp4":"webm"));markBookDone();
+    vst("تم تحميل الفيديو ✅ "+RW+"×"+cv.height);$("dv").disabled=false;if(ac)ac.close();if(wl)wl.release().catch(()=>{});REC.res(true)};
   rec.start(500);const t0=performance.now()+250;
   const tick=()=>{const t=Math.max(0,(performance.now()-t0)/1000);if(t>=T.total||cancelled){rec.stop();return}
     x0.setTransform(sc,0,0,sc,0,0);renderFrame(x0,t,T);vst(`تسجيل ${Math.round(t/T.total*100)}% — أبقِ التبويب مفتوحًا`);requestAnimationFrame(tick)};
