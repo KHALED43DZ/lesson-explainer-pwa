@@ -75,6 +75,7 @@ button:disabled{opacity:.45;cursor:default}
 .pj{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
 .pt{flex:1;min-width:0}.pt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt small{display:block;color:var(--mute)}
 .hide{display:none!important}
+.kimp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.kimp .sub{flex:1 1 100%;order:2;margin:0}
 #stp{display:none;flex-wrap:wrap;gap:6px;margin-bottom:10px}#player.auto #stp{display:flex}
 #stp span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.8rem;color:var(--mute);background:var(--card)}
 #stp span.done{background:#16a34a;border-color:#16a34a;color:#fff}#stp span.act{background:#2563eb;border-color:#2563eb;color:#fff}#stp span.fail{background:#dc2626;border-color:#dc2626;color:#fff}
@@ -123,7 +124,7 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
 <div id="bkv" class="hide"><div class="bkbar"><button type="button" class="ghost" id="bkc">✕ إغلاق</button><b id="bkt"></b></div><div id="bkh" class="sub"></div><div id="bkg"></div><div class="bkfoot"><span id="bksel">اضغط صفحة لاختيارها (حتى صفحتين)</span><button type="button" id="bkgo" disabled>متابعة ←</button></div></div>
 <div id="bkp" class="hide"><div class="pvbar"><button type="button" class="ghost" id="pvx">✕ إغلاق</button><b id="pvt"></b><button type="button" class="ghost" id="pvm" aria-label="تصغير">﹣</button><button type="button" class="ghost" id="pvz" aria-label="تكبير">＋</button></div><div id="pvs"><canvas id="pvc"></canvas></div><div class="pvfoot"><button type="button" class="ghost" id="pvn">‹ السابقة</button><button type="button" id="pvsel">✓ اختيار هذه الصفحة</button><button type="button" class="ghost" id="pvp">التالية ›</button></div></div>
 <div id="pjv" class="hide"><div class="bkbar"><button type="button" class="ghost" id="pjx">✕ إغلاق</button><b>📁 المشاريع المنجزة</b></div><div id="pjl"></div></div>
-<div id="topbar"><h1>📚 شارح الدروس التفاعلي <span id="appver" dir="ltr">v4.9</span></h1><div class="tb-btns"><button id="pjb" type="button" aria-label="المشاريع المنجزة" title="المشاريع المنجزة">📁</button><button id="gear" type="button" aria-label="الإعدادات" title="الإعدادات">⚙️</button></div></div>
+<div id="topbar"><h1>📚 شارح الدروس التفاعلي <span id="appver" dir="ltr">v5.0</span></h1><div class="tb-btns"><button id="pjb" type="button" aria-label="المشاريع المنجزة" title="المشاريع المنجزة">📁</button><button id="gear" type="button" aria-label="الإعدادات" title="الإعدادات">⚙️</button></div></div>
 <main>
 <p class="sub">ارفع صورة أو صورتين من كتاب الابتدائي وسيشرح لك التطبيق الدرس خطوة بخطوة.</p>
 
@@ -151,9 +152,9 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
 <section id="set" class="card hide">
   <h2>⚙️ الإعدادات</h2>
   <h3>🔑 مفاتيح Gemini (تحليل الدرس والنصوص)</h3>
-  <textarea id="kl_t" class="kta" rows="3" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="الصق المفاتيح هنا، مفتاح في كل سطر"></textarea><div class="kmeta"><span id="kc_t"></span><button class="ghost" type="button" data-show="kl_t">👁 إظهار</button></div>
+  <textarea id="kl_t" class="kta" rows="3" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="الصق المفاتيح هنا، مفتاح في كل سطر"></textarea><div class="kmeta"><span id="kc_t"></span><button class="ghost" type="button" data-show="kl_t">👁 إظهار</button></div><div class="kimp"><button class="ghost" type="button" data-imp="t">📥 استيراد مفاتيح من ملف txt</button><input id="imp_t" type="file" accept=".txt,text/plain" hidden><span id="ki_t" class="sub"></span></div>
   <h3>🎙 مفاتيح Gemini (إنشاء الصوت)</h3>
-  <textarea id="kl_a" class="kta" rows="3" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="الصق المفاتيح هنا، مفتاح في كل سطر"></textarea><div class="kmeta"><span id="kc_a"></span><button class="ghost" type="button" data-show="kl_a">👁 إظهار</button></div>
+  <textarea id="kl_a" class="kta" rows="3" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="الصق المفاتيح هنا، مفتاح في كل سطر"></textarea><div class="kmeta"><span id="kc_a"></span><button class="ghost" type="button" data-show="kl_a">👁 إظهار</button></div><div class="kimp"><button class="ghost" type="button" data-imp="a">📥 استيراد مفاتيح من ملف txt</button><input id="imp_a" type="file" accept=".txt,text/plain" hidden><span id="ki_a" class="sub"></span></div>
   <p class="sub">اكتب مفتاحًا واحدًا في كل سطر. عند وجود عدة مفاتيح ينتقل التطبيق تلقائيًا إلى التالي إن نفدت حصة أحدها. إن تركت مفاتيح الصوت فارغة استُعملت مفاتيح التحليل.</p>
   <h3>🖼 شعار القناة (اختياري، يظهر أعلى يمين الفيديو)</h3>
   <div class="row"><label class="drop" for="lgf" style="flex:1;margin:0">اضغط لرفع صورة الشعار<input id="lgf" type="file" accept="image/*" hidden></label><img id="lgp" class="hide" alt="الشعار"><button class="ghost hide" id="lgx" type="button">إزالة</button></div>
@@ -585,6 +586,16 @@ function saveKeys(){try{localStorage.setItem("kt",JSON.stringify(KEYS.t));localS
 function kc(k){const n=K(k).length;$("kc_"+k).textContent=n?"عدد المفاتيح: "+n:"لا توجد مفاتيح"}
 function renderKeys(){["t","a"].forEach(k=>{$("kl_"+k).value=KEYS[k].map(x=>String(x).trim()).filter(Boolean).join("\n");kc(k)})}
 ["t","a"].forEach(k=>{$("kl_"+k).oninput=()=>{KEYS[k]=$("kl_"+k).value.split(/[\s,;]+/).filter(Boolean);saveKeys();kc(k)}});
+function parseKeys(txt){const out=[];let bad=0;String(txt).replace(/^\uFEFF/,"").split(/\r?\n/).forEach(line=>{line=line.trim();if(!line||line[0]==="#")return;let ok=0;
+  line.split(/[,;\s]+/).forEach(t=>{if(t.includes("="))t=t.slice(t.lastIndexOf("=")+1);t=t.replace(/^["'`]+|["'`]+$/g,"").trim();if(/^[A-Za-z0-9_\-.]{16,}$/.test(t)){out.push(t);ok++}});if(!ok)bad++});return{keys:out,bad}}
+async function importKeys(k,file){const st=$("ki_"+k);st.textContent="جارٍ القراءة…";
+  try{const{keys,bad}=parseKeys(await file.text()),cur=KEYS[k].map(x=>String(x).trim()).filter(Boolean),seen=new Set(),merged=[];let dup=0;
+    cur.forEach(x=>{if(seen.has(x)){dup++}else{seen.add(x);merged.push(x)}});const before=merged.length;
+    keys.forEach(x=>{if(seen.has(x)){dup++}else{seen.add(x);merged.push(x)}});
+    KEYS[k]=merged;$("kl_"+k).value=merged.join("\n");saveKeys();kc(k);
+    st.textContent=keys.length?("الجديد: "+(merged.length-before)+" • المكرّر المحذوف: "+dup+(bad?" • أسطر متجاهلة: "+bad:"")+" • الإجمالي: "+merged.length):"لم أجد مفاتيح صالحة في الملف."}
+  catch(e){st.textContent="تعذّر قراءة الملف: "+(e.message||e)}}
+document.querySelectorAll("[data-imp]").forEach(b=>{const k=b.dataset.imp,inp=$("imp_"+k);b.onclick=()=>inp.click();inp.onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)await importKeys(k,f)}});
 document.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const on=$(b.dataset.show).classList.toggle("show");b.textContent=on?"🙈 إخفاء":"👁 إظهار"});
 function setLogo(url){const g=$("lgp"),x=$("lgx");if(!url){LOGO.el=null;g.classList.add("hide");x.classList.add("hide");return}
   const e=new Image();e.onload=()=>{LOGO.el=e;g.src=url;g.classList.remove("hide");x.classList.remove("hide")};e.src=url}
