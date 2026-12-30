@@ -123,8 +123,8 @@ label.chk{font-size:.95rem;color:var(--mute);display:flex;gap:6px;align-items:ce
 <body>
 <div id="bkv" class="hide"><div class="bkbar"><button type="button" class="ghost" id="bkc">✕ إغلاق</button><b id="bkt"></b></div><div id="bkh" class="sub"></div><div id="bkg"></div><div class="bkfoot"><span id="bksel">اضغط صفحة لاختيارها (حتى صفحتين)</span><button type="button" id="bkgo" disabled>متابعة ←</button></div></div>
 <div id="bkp" class="hide"><div class="pvbar"><button type="button" class="ghost" id="pvx">✕ إغلاق</button><b id="pvt"></b><button type="button" class="ghost" id="pvm" aria-label="تصغير">﹣</button><button type="button" class="ghost" id="pvz" aria-label="تكبير">＋</button></div><div id="pvs"><canvas id="pvc"></canvas></div><div class="pvfoot"><button type="button" class="ghost" id="pvn">‹ السابقة</button><button type="button" id="pvsel">✓ اختيار هذه الصفحة</button><button type="button" class="ghost" id="pvp">التالية ›</button></div></div>
-<div id="pjv" class="hide"><div class="bkbar"><button type="button" class="ghost" id="pjx">✕ إغلاق</button><b>📁 المشاريع المنجزة</b></div><div id="pjl"></div></div>
-<div id="topbar"><h1>📚 شارح الدروس التفاعلي <span id="appver" dir="ltr">v5.0</span></h1><div class="tb-btns"><button id="pjb" type="button" aria-label="المشاريع المنجزة" title="المشاريع المنجزة">📁</button><button id="gear" type="button" aria-label="الإعدادات" title="الإعدادات">⚙️</button></div></div>
+<div id="pjv" class="hide"><div class="bkbar"><button type="button" class="ghost" id="pjx">✕ إغلاق</button><b>📁 المشاريع المنجزة</b></div><div class="row" style="padding:8px 12px"><button type="button" class="ghost" id="bkx">⬇️ تصدير نسخة احتياطية</button><button type="button" class="ghost" id="bki">⬆️ استيراد</button><input type="file" id="bkf" hidden></div><div class="sub" id="bks" style="padding:0 12px"></div><div id="pjl"></div></div>
+<div id="topbar"><h1>📚 شارح الدروس التفاعلي <span id="appver" dir="ltr">v5.1</span></h1><div class="tb-btns"><button id="pjb" type="button" aria-label="المشاريع المنجزة" title="المشاريع المنجزة">📁</button><button id="gear" type="button" aria-label="الإعدادات" title="الإعدادات">⚙️</button></div></div>
 <main>
 <p class="sub">ارفع صورة أو صورتين من كتاب الابتدائي وسيشرح لك التطبيق الدرس خطوة بخطوة.</p>
 
@@ -711,6 +711,41 @@ async function openProject(id){stopAll();$("msg").textContent="جارٍ فتح �
   catch(e){$("msg").textContent="تعذّر فتح المشروع: "+(e.message||e)}}
 renderProjects();
 
+// ---- مشاركة إلى يوتيوب ----
+(function(){const l=document.createElement("label");l.style.cssText="display:block;margin:8px 0";l.innerHTML='<input type="checkbox" id="lite"> 📦 فيديو خفيف (ليصلح للمشاركة المباشرة)';
+$("autom").after(l);const c=$("lite");try{c.checked=localStorage.getItem("lite")!=="0"}catch(e){c.checked=true}
+c.onchange=()=>{try{localStorage.setItem("lite",c.checked?"1":"0")}catch(e){}}})();
+function offerShare(blob,name){let d=$("shr");if(!d){d=document.createElement("div");d.id="shr";d.className="card";d.style.marginTop="12px";d.innerHTML='<button type="button" id="shb"></button><div class="sub" id="shs"></div>';$("vst").parentNode.after(d)}
+  const mb=blob.size/1048576,file=new File([blob],name,{type:blob.type}),b=$("shb"),s=$("shs");
+  b.textContent="📤 مشاركة "+name+" ("+mb.toFixed(1)+"MB)";s.textContent="";
+  b.onclick=async()=>{const manual=" ارفع الملف المحمَّل من تطبيق يوتيوب بزر ➕.";
+    if(mb>50){s.textContent="الفيديو أكبر من حد المشاركة (50MB)."+manual;return}
+    if(!navigator.canShare||!navigator.canShare({files:[file]})){s.textContent="المتصفح لا يدعم مشاركة هذا الملف."+manual;return}
+    const t=$("pt")?$("pt").value:"",de=$("pd")?$("pd").value:"";
+    if(de&&navigator.clipboard)navigator.clipboard.writeText(de).catch(()=>{});
+    try{await navigator.share({files:[file],title:t});s.textContent=de?"نُسخ الوصف، الصقه في يوتيوب. العنوان تنسخه من البطاقة.":""}
+    catch(e){if(e.name!=="AbortError")s.textContent="تعذّرت المشاركة."+manual}}}
+// ---- النسخ الاحتياطي للمشاريع ----
+const BKMAGIC="LEBK1";
+async function makeBackup(){const blobs=[],all={meta:await DB.all("meta"),data:await DB.all("data"),audio:await DB.all("audio")};
+  const json=JSON.stringify(all,(k,v)=>v instanceof Blob?{__b:blobs.push(v)-1,size:v.size,type:v.type}:v);
+  const jb=new Blob([json]);return new Blob([BKMAGIC,new Uint32Array([jb.size]),jb,...blobs])}
+async function readBackup(f){if(await f.slice(0,5).text()!==BKMAGIC)throw new Error("ليس ملف نسخة احتياطية.");
+  const n=new Uint32Array(await f.slice(5,9).arrayBuffer())[0],refs=[];
+  const all=JSON.parse(await f.slice(9,9+n).text(),(k,v)=>{if(v&&v.__b!==undefined){refs[v.__b]=v;return v}return v});
+  let off=9+n;const bl=refs.map(r=>{const x=f.slice(off,off+r.size,r.type);off+=r.size;return x});
+  if(off!==f.size)throw new Error("الملف ناقص أو تالف.");
+  const fix=o=>{if(o&&typeof o==="object"){if(o.__b!==undefined)return bl[o.__b];for(const k in o)o[k]=fix(o[k])}return o};
+  return fix(all)}
+async function importBackup(f){const a=await readBackup(f);let n=0;
+  for(const m of a.meta){const old=await DB.get("meta",m.id);if(old&&old.updated>=m.updated)continue;
+    const d=a.data.find(x=>x.id===m.id);if(!d)continue;
+    await DB.put("data",d);for(const au of a.audio.filter(x=>x.pid===m.id))await DB.put("audio",au);
+    await DB.put("meta",m);n++}
+  return n}
+$("bkx").onclick=async()=>{try{$("bks").textContent="جارٍ التجهيز...";dl(await makeBackup(),"lessons-backup-"+new Date().toISOString().slice(0,10)+".lebk");$("bks").textContent="تم ✅ احفظ الملف خارج المتصفح (مثلاً Google Drive)."}catch(e){$("bks").textContent="تعذّر التصدير: "+e.message}};
+$("bki").onclick=()=>$("bkf").click();
+$("bkf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const n=await importBackup(f);renderProjects();$("bks").textContent="استُورد "+n+" مشروع."}catch(x){$("bks").textContent="تعذّر الاستيراد: "+x.message}};
 const audioSig=()=>$("mdl").value+"|"+$("tmt").value.trim()+"|"+$("gv").value+"|"+$("tsh").value+"|"+$("dia").value;
 async function ensureTashkeel(){
   const m=$("tsh").value,idx=steps.map((t,i)=>(t.song||[]).length?-1:(t.ttsMode!==m?i:-1)).filter(i=>i>=0);
@@ -1013,10 +1048,10 @@ $("dv").onclick=async()=>{
       stream.addTrack(d.stream.getAudioTracks()[0])}
     else vst("أضف مفتاح Gemini للصوت من الإعدادات ⚙️ للحصول على فيديو بصوت، وإلا سيكون صامتًا.")}
   const mimes=["video/mp4;codecs=avc1.640028","video/mp4","video/webm;codecs=vp9","video/webm"],mt=mimes.find(m=>MediaRecorder.isTypeSupported(m))||"video/webm";
-  const rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:RW>1500?10e6:5e6}),ch=[];let wl=null;
+  const rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:$("lite").checked?1.6e6:RW>1500?10e6:5e6}),ch=[];let wl=null;
   try{wl=await navigator.wakeLock.request("screen")}catch(e){}
   rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
-  rec.onstop=()=>{$("cx").classList.add("hide");const mp4=mt.startsWith("video/mp4");if(cancelled){vst("أُلغي التسجيل.");$("dv").disabled=false;if(ac)ac.close();if(wl)wl.release().catch(()=>{});REC.res(false);return}dl(new Blob(ch,{type:mt.split(";")[0]}),vname()+"."+(mp4?"mp4":"webm"));markBookDone();
+  rec.onstop=()=>{$("cx").classList.add("hide");const mp4=mt.startsWith("video/mp4");if(cancelled){vst("أُلغي التسجيل.");$("dv").disabled=false;if(ac)ac.close();if(wl)wl.release().catch(()=>{});REC.res(false);return}const vb=new Blob(ch,{type:mt.split(";")[0]}),vn=vname()+"."+(mp4?"mp4":"webm");dl(vb,vn);offerShare(vb,vn);markBookDone();
     vst("تم تحميل الفيديو ✅ "+RW+"×"+cv.height);$("dv").disabled=false;if(ac)ac.close();if(wl)wl.release().catch(()=>{});REC.res(true)};
   rec.start(500);const t0=performance.now()+250;
   const tick=()=>{const t=Math.max(0,(performance.now()-t0)/1000);if(t>=T.total||cancelled){rec.stop();return}
